@@ -19,7 +19,7 @@ import java.io.Serializable;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Entity
 @Table(name = "order_detail")
@@ -116,7 +116,7 @@ public class OrderDetail implements Serializable {
 
     @Override
     public String toString() {
-        return "com.dth.pojo.OrderDetail[ id=" + id + " ]";
+        return "com.dht.pojo.OrderDetail[ id=" + id + " ]";
     }
     
 }

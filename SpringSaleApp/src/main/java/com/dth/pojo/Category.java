@@ -4,6 +4,7 @@
  */
 package com.dth.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -20,7 +21,7 @@ import java.util.Set;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Entity
 @Table(name = "category")
@@ -43,6 +44,7 @@ public class Category implements Serializable {
     @Column(name = "description")
     private String description;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "categoryId")
+    @JsonIgnore
     private Set<Product> productSet;
 
     public Category() {
@@ -111,7 +113,7 @@ public class Category implements Serializable {
 
     @Override
     public String toString() {
-        return "com.dth.pojo.Category[ id=" + id + " ]";
+        return "com.dht.pojo.Category[ id=" + id + " ]";
     }
     
 }

@@ -20,15 +20,14 @@ import java.util.Set;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Entity
 @Table(name = "tag")
 @NamedQueries({
     @NamedQuery(name = "Tag.findAll", query = "SELECT t FROM Tag t"),
     @NamedQuery(name = "Tag.findById", query = "SELECT t FROM Tag t WHERE t.id = :id"),
-    @NamedQuery(name = "Tag.findByName", query = "SELECT t FROM Tag t WHERE t.name = :name"),
-    @NamedQuery(name = "Tag.findByTagcol", query = "SELECT t FROM Tag t WHERE t.tagcol = :tagcol")})
+    @NamedQuery(name = "Tag.findByName", query = "SELECT t FROM Tag t WHERE t.name = :name")})
 public class Tag implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -40,8 +39,6 @@ public class Tag implements Serializable {
     @Basic(optional = false)
     @Column(name = "name")
     private String name;
-    @Column(name = "tagcol")
-    private String tagcol;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "tagId")
     private Set<ProdTag> prodTagSet;
 
@@ -71,14 +68,6 @@ public class Tag implements Serializable {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getTagcol() {
-        return tagcol;
-    }
-
-    public void setTagcol(String tagcol) {
-        this.tagcol = tagcol;
     }
 
     public Set<ProdTag> getProdTagSet() {
@@ -111,7 +100,7 @@ public class Tag implements Serializable {
 
     @Override
     public String toString() {
-        return "com.dth.pojo.Tag[ id=" + id + " ]";
+        return "com.dht.pojo.Tag[ id=" + id + " ]";
     }
     
 }

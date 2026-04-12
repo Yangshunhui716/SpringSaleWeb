@@ -6,44 +6,67 @@ package com.dth.pojo;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 public class CartItem {
-    private Integer id;
+    private int id;
     private String name;
     private Long price;
     private int quantity;
 
-    public Integer getId() {
+    /**
+     * @return the id
+     */
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    /**
+     * @param id the id to set
+     */
+    public void setId(int id) {
         this.id = id;
     }
 
+    /**
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @param name the name to set
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * @return the price
+     */
     public Long getPrice() {
         return price;
     }
 
+    /**
+     * @param price the price to set
+     */
     public void setPrice(Long price) {
         this.price = price;
     }
 
+    /**
+     * @return the quantity
+     */
     public int getQuantity() {
         return quantity;
     }
 
+    /**
+     * @param quantity the quantity to set
+     */
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
-    
 }

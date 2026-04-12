@@ -25,7 +25,7 @@ import java.util.Set;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Entity
 @Table(name = "sale_order")
@@ -117,7 +117,7 @@ public class SaleOrder implements Serializable {
 
     @Override
     public String toString() {
-        return "com.dth.pojo.SaleOrder[ id=" + id + " ]";
+        return "com.dht.pojo.SaleOrder[ id=" + id + " ]";
     }
     
 }

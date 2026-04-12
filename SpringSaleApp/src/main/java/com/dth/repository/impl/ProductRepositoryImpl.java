@@ -2,11 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.dth.repositories.impl;
+package com.dth.repository.impl;
 
 import com.dth.pojo.Product;
-import com.dth.repositories.ProductRepository;
-import jakarta.persistence.Query;
+import com.dth.repository.ProductRepository;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -15,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
@@ -24,24 +24,25 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Repository
-@PropertySource("classpath:cofigs.properties")
+@PropertySource("classpath:configs.properties")
 @Transactional
 public class ProductRepositoryImpl implements ProductRepository {
+
     @Autowired
     private Environment env;
 
     @Autowired
     private LocalSessionFactoryBean factory;
 
+    @Override
     public List<Product> getProducts(Map<String, String> params) {
-        Session s = this.factory.getObject().getCurrentSession();
-        CriteriaBuilder b = s.getCriteriaBuilder();
+        Session session = this.factory.getObject().getCurrentSession();
+        CriteriaBuilder b = session.getCriteriaBuilder();
         CriteriaQuery<Product> q = b.createQuery(Product.class);
         Root root = q.from(Product.class);
-
         q.select(root);
 
         if (params != null) {
@@ -62,19 +63,17 @@ public class ProductRepositoryImpl implements ProductRepository {
                 predicates.add(b.lessThanOrEqualTo(root.get("price"), toPrice));
             }
 
-            String cateId = params.get("cateId");
-            if (cateId != null && !cateId.isEmpty()) {
-                predicates.add(b.lessThanOrEqualTo(root.get("categoryId"), cateId));
-            }
-
             q.where(predicates.toArray(Predicate[]::new));
         }
 
-        Query query = s.createQuery(q);
+        q.orderBy(b.desc(root.get("id")));
 
+        Query query = session.createQuery(q);
+
+        // xu ly phan trang
         if (params != null) {
+            int pageSize = this.env.getProperty("products.page_size", Integer.class);
             int page = Integer.parseInt(params.getOrDefault("page", "1"));
-            int pageSize = this.env.getProperty("product.pageSize", Integer.class);
             int start = (page - 1) * pageSize;
 
             query.setMaxResults(pageSize);
@@ -82,6 +81,30 @@ public class ProductRepositoryImpl implements ProductRepository {
         }
 
         return query.getResultList();
+
+    }
+
+    @Override
+    public Product getProductById(int id) {
+        Session session = this.factory.getObject().getCurrentSession();
+        return session.get(Product.class, id);
+    }
+
+    @Override
+    public void addOrUpdateProduct(Product p) {
+        Session session = this.factory.getObject().getCurrentSession();
+        if (p.getId() != null) {
+            session.merge(p);
+        } else {
+            session.persist(p);
+        }
+
+    }
+    
+    @Override
+    public void deleteProduct(int id) {
+        Session session = this.factory.getObject().getCurrentSession();
+        Product p = this.getProductById(id);
+        session.remove(p);
     }
 }
-

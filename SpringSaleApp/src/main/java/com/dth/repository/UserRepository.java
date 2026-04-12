@@ -2,15 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.dth.services;
+package com.dth.repository;
 
-import com.dth.pojo.Category;
-import java.util.List;
+import com.dth.pojo.User;
 
 /**
  *
  * @author admin
  */
-public interface CategoryService {
-    List<Category> getCates();
+public interface UserRepository {
+    User getUserByUsername(String username);
+    User addUser(User u);
+    boolean authenticate(String username, String password);
 }

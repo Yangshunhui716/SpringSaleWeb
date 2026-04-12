@@ -22,7 +22,7 @@ import java.util.Date;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Entity
 @Table(name = "comment")
@@ -126,7 +126,7 @@ public class Comment implements Serializable {
 
     @Override
     public String toString() {
-        return "com.dth.pojo.Comment[ id=" + id + " ]";
+        return "com.dht.pojo.Comment[ id=" + id + " ]";
     }
     
 }

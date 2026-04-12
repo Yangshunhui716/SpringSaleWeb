@@ -19,7 +19,7 @@ import java.io.Serializable;
 
 /**
  *
- * @author User
+ * @author huu-thanhduong
  */
 @Entity
 @Table(name = "prod_tag")
@@ -94,7 +94,7 @@ public class ProdTag implements Serializable {
 
     @Override
     public String toString() {
-        return "com.dth.pojo.ProdTag[ id=" + id + " ]";
+        return "com.dht.pojo.ProdTag[ id=" + id + " ]";
     }
     
 }
